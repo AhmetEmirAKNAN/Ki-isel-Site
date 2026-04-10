@@ -1,4 +1,6 @@
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -6,10 +8,27 @@ body{
     background-color: #f4f4f4;
     font-family: arial;
     text-align: center;
+    min-height: 100vh;
+    /*background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);*/
+
+    /*background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);*/
+    
+    
+    
+   
+    background: linear-gradient(to right, #7596b8, #5a7a9a);
+
+    /*background: linear-gradient(to right, #6b8cae, #4e6e8e);*/
+
+
+
+
     /*background: linear-gradient(to right, #cfd9df, #5a5f63);*/
-    background: linear-gradient(to right, #9098a6, #4e95e5);
+    /*background: linear-gradient(to right, #dfdfe0, #0197ae);*/
     /*background: linear-gradient(to right, #4facfe, #00f2fe);*/
 }
+
+
 
 h1{
     color: #333;
@@ -32,6 +51,9 @@ img:hover{
     transform: scale(1.03);
     transition: 0.3s;
 }
+
+
+
 .container{
     /*background: white;
     width: 300px;
@@ -61,6 +83,10 @@ img:hover{
     overflow: hidden;
 
     position: relative;
+
+    
+    
+
 }
 .container::before {
     content: "";
@@ -145,7 +171,19 @@ img:hover{
 
 }
 .dark-mode {
+    
+    
     background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+
+
+    /*background: linear-gradient(to right, #659ae5, #2b2170);*/
+
+    /*background: linear-gradient(135deg, #000000, #1a1a1a) !important;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);*/
+}
+
+.dark-mode .glass-card {
+    background: rgba(255,255,255,0.05);
 }
 
 .dark-mode .container {
@@ -175,16 +213,11 @@ img:hover{
 .container {
     opacity: 0;
     transform: translateY(50px);
-    animation: fadeUp 1s ease forwards;
+   
     animation-delay: 0.5s;
 }
 
-@keyframes fadeUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+
 
 #darkToggle {
     position: absolute;
@@ -247,6 +280,7 @@ body {
 }
 
 .glass-card {
+    
     background: rgba(255,255,255,0.1);
     backdrop-filter: blur(15px);
 
@@ -262,7 +296,8 @@ body {
     /*aşağıdan kayarak gelmesi için*/
     opacity: 0;
     transform: translateY(50px);
-    animation: fadeUp 1s ease forwards;
+    
+    
 
     /*parıltı ışık kayması için aşağıdakini yazıcaksın sonra*/
     position: relative;
@@ -299,14 +334,7 @@ body {
     transform: translateY(-8px) scale(1.02);
     transition: 0.3s;
 }
-/* aynı anda değilde birinin sonra gelmesi için*/
-.glass-card:nth-child(1) {
-    animation-delay: 0.6s;
-}
 
-.glass-card:nth-child(2) {
-    animation-delay: 0.8s;
-}
 
 .project-item {
     margin-top: 15px;
@@ -338,4 +366,298 @@ body {
 .project-item:hover {
     transform: translateY(-5px);
     transition: 0.3s;
+}
+
+.skill {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+}
+
+.html {
+    
+    width: 90%;
+    background: linear-gradient(90deg, #e34c26, #ff7b54);
+}
+
+.css {
+    background: linear-gradient(90deg, #e34c26, #ff7b54);
+    width: 80%;
+}
+
+.js {
+    background: linear-gradient(90deg, #264de4, #4facfe);
+    width: 70%;
+}
+
+.java {
+    background: linear-gradient(90deg, #f0db4f, #f9f871);
+    width: 60%;
+}
+
+.python {
+    background: linear-gradient(90deg, #f89820, #ffb347);
+    width: 65%;
+}
+
+.fill {
+    animation: fillBar 2s ease forwards;
+    height: 100%;
+
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+}
+
+.fill span {
+    color: #111;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    font-size: 12px;
+    opacity: 0;
+    animation: showText 2s forwards;
+}
+
+@keyframes showText {
+    to {
+        opacity: 1;
+    }
+}
+
+.fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    animation: flow 2s infinite;
+}
+@keyframes flow {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes fillBar {
+    from {
+        width: 0;
+    }
+}
+
+.skill p {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* ===== 📩 CONTACT FORM (TEMİZ VE ÇAKIŞMASIZ) ===== */
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 14px;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+#contact-form textarea {
+    resize: none;
+    height: 100px;
+}
+
+#contact-form button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+
+    background: linear-gradient(90deg, #4facfe, #00c6ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#contact-form button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #00c6ff, #4facfe);
+}
+
+#success-message {
+    margin-top: 10px;
+    color: #00ffcc;
+    font-weight: bold;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    transition: 0.5s;
+}
+
+#success-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+    
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.top-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+
+    width: fit-content;   /* 🔥 EN ÖNEMLİ SATIR */
+    margin: 20px auto;    /* 🔥 ORTALAMA */
+    
+}
+
+.container,
+.about {
+    width: 300px;
+    min-height: 700px;
+    
+   
+    
+}
+.about{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.about h2 {
+    margin-bottom: 10px;
+}
+
+.about p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.glass-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.top-section .glass-card {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: topFade 0.8s ease forwards;
+    
+}
+
+@keyframes topFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-section .glass-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.top-section .glass-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+
+.top-section .glass-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}
+
+.container img {
+    margin-top: 15px;
+}
+
+.container h2 {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .top-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .about {
+        margin-top: 10px;
+    }
+
+    .glass-card {
+        padding: 20px;
+    }
+
 }

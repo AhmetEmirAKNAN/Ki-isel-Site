@@ -8,29 +8,45 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
 </head>
-<body>
-    <div class="container">
-        <button id="darkToggle">🌙</button>
-        <h1>Ahmet Emir Aknan</h1>
-        <p>bu benim ilk sitem olucağı için heyecanlıyım.</p>
-        <img src="profilim fotom.jpg" alt="Profil Fotoğrafım">
-        <h2>Sosyal Medya</h2>
+<body >
+    <div class="top-section">
+        <div class="container glass-card">
+            <button id="darkToggle">🌙</button>
+            <h1>Ahmet Emir Aknan</h1>
+            <p>Bandırma 17 Eylül Üniversitesi
+                Bilgisayar prog.
+            </p>
+            <img src="profilim fotom.jpg" alt="Profil Fotoğrafım">
+            <h2>Sosyal Medya</h2>
 
-        <div class="social-buttons">
-         <a href="https://www.instagram.com/emir.aknan/" target="_blank">
-            <i class="fab fa-instagram"></i> Instagram</a>
+            <div class="social-buttons">
+                <a href="https://www.instagram.com/emir.aknan/" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram</a>
 
-         <a href="https://github.com/AhmetEmirAKNAN" target="_blank">
-            <i class="fab fa-github"></i> GitHub
-         </a>
+                <a href="https://github.com/AhmetEmirAKNAN" target="_blank">
+                    <i class="fab fa-github"></i> GitHub</a>
 
-         <a href="https://www.linkedin.com/in/ahmetemiraknan/" target="_blank">
-            <i class="fab fa-linkedin"></i> LinkedIn
-         </a>
+                <a href="https://www.linkedin.com/in/ahmetemiraknan/" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn</a>
 
-         <a href="https://x.com/ahmetemiiraknan" target="_blank">
-            <i class="fab fa-x-twitter"></i> 
-         </a>
+                <a href="https://x.com/ahmetemiiraknan" target="_blank">
+                    <i class="fab fa-x-twitter"></i> </a>
+            </div>
+        </div>
+        <div class="about glass-card">
+            <h2>Hakkımda</h2>
+            <p>
+                Merhaba, ben Ahmet Emir Aknan. 21 yaşındayım ve Bandırma 17 Eylül Üniversitesi 
+                Bilgisayar Programcılığı 2. sınıf öğrencisiyim. Yazılım geliştirme alanına ilgi 
+                duyuyor ve bu alanda kendimi sürekli geliştirmeye çalışıyorum.
+                Frontend tarafında HTML, CSS ve JavaScript ile projeler geliştirirken, aynı 
+                zamanda Python, Java ve Arduino ile de farklı alanlarda deneyim kazanıyorum. 
+                Yeni teknolojiler öğrenmek ve öğrendiklerimi projelere dönüştürmek en büyük 
+                motivasyonum.
+
+                Hedefim, kendimi geliştirerek yazılım alanında yetkin bir geliştirici olmak.
+
+            </p>
         </div>
     </div>
     <div class="extra-section">
@@ -40,7 +56,7 @@
             <div class="project-item">
                 <h3>Kişisel Web Sitem</h3>
                 <p>HTML,CSS ve JavaScript kullanarak yaptığım kişisel site</p>
-                <a href="" target="_blank" class="project-btn">Projeye Git</a>
+                <a href="https://github.com/AhmetEmirAKNAN/Ki-isel-Site" target="_blank" class="project-btn">Projeye Git</a>
             </div>
             <div class="project-item">
                 <h3>Yakında...</h3>
@@ -51,10 +67,58 @@
 
         <div class="glass-card">
             <h2>Yeteneklerim</h2>
-            <p>HTML, CSS, JavaScript öğreniyorum.</p>
+            <div class="skill">
+                <p>HTML</p>
+                <div class="bar">
+                    <div class="fill html"><span>90%</span></div>
+                </div>
+            </div>
+            
+            <div class="skill">
+                <p>CSS</p>
+                <div class="bar">
+                    <div class="fill css"><span>80%</span></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="bar">
+                    <div class="fill js"><span>70%</span></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Java</p>
+                <div class="bar">
+                    <div class="fill java"><span>60%</span></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Python</p>
+                <div class="bar">
+                    <div class="fill python"><span>65%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2>📩 İletişim</h2>
+
+            <form id="contact-form">
+                <input type="text" name="user_name" placeholder="Adın" required>
+                <input type="email" name="user_email" placeholder="Email" required>
+                <textarea name="message" placeholder="Mesajın" required></textarea>
+                <button type="submit">Gönder</button>
+                <p id="success-message">✔ Mesaj gönderildi!</p>
+            </form>
+            
         </div>
 
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
     <script src="script.js"></script>
+    <div class="cursor-glow"></div>
 </body>
 </html>
